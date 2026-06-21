@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Beranda Pemateri — EduBridge</title>
+  <link rel="stylesheet" href="pemateri.css">
+  <meta name="theme-color" content="#2d6ee1">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">EduBridge — Pemateri</div>
+    <nav class="topnav">
+      <a href="materi.html">Materi</a>
+      <a href="tugas.html">Tugas</a>
+      <a href="kuis.html">Kuis</a>
+      <a href="profil.html">Profil</a>
+      <a href="../login.html" class="btn-logout" id="logoutBtn">Logout</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1>Selamat datang, Pemateri</h1>
+    <p class="lead">Dashboard ringkas untuk mengelola materi, tugas, dan kuis.</p>
+
+    <section class="cards">
+      <article class="card">
+        <h3 id="cntMateri">0</h3>
+        <p>Materi</p>
+        <a href="materi.html" class="card-link">Kelola Materi</a>
+      </article>
+      <article class="card">
+        <h3 id="cntTugas">0</h3>
+        <p>Tugas</p>
+        <a href="tugas.html" class="card-link">Kelola Tugas</a>
+      </article>
+      <article class="card">
+        <h3 id="cntKuis">0</h3>
+        <p>Kuis</p>
+        <a href="kuis.html" class="card-link">Kelola Kuis</a>
+      </article>
+      <article class="card">
+        <h3 id="cntSiswa">0</h3>
+        <p>Siswa Terdaftar</p>
+        <a href="profil.html" class="card-link">Lihat Profil</a>
+      </article>
+    </section>
+
+    <section class="recent">
+      <h2>Materi Terbaru</h2>
+      <ul id="recentList" class="list"></ul>
+    </section>
+  </main>
+
+  <script src="pemateri.js"></script>
+</body>
+</html>

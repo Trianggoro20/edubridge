@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Materi Belajar | EduBridge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="materi.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo">EduBridge</div>
+    <ul class="menu">
+      <li><a href="beranda.html">Beranda</a></li>
+      <li><a href="materi.html" class="active">Materi</a></li>
+      <li><a href="tugas.html">Tugas</a></li>
+      <li><a href="kuis.html">Kuis</a></li>
+      <li><a href="profil.html">Profil</a></li>
+    </ul>
+    <div class="auth-buttons">
+      <a href="login.html" class="signin">Sign In</a>
+      <a href="login.html" class="register">Register</a>
+    </div>
+  </nav>
+
+  <!-- HEADER -->
+  <section class="materi-header">
+    <div class="materi-header-inner">
+      <h1>Materi Pembelajaran</h1>
+      <p>Pilih materi dan mulai belajar sekarang</p>
+    </div>
+  </section>
+
+  <!-- TOOLBAR -->
+  <div class="materi-toolbar">
+    <div class="materi-search">
+      <span class="search-icon">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+      </span>
+      <input type="text" id="searchInput" placeholder="Cari materi...">
+    </div>
+    <button class="filter-btn active" data-filter="all">Semua</button>
+    <button class="filter-btn" data-filter="bahasa">Bahasa</button>
+    <button class="filter-btn" data-filter="sains">Sains</button>
+    <button class="filter-btn" data-filter="sosial">Sosial</button>
+  </div>
+
+  <!-- STATS -->
+  <div class="materi-stats">
+    <div class="materi-stat-item">
+      <div class="stat-dot" style="background:var(--accent)"></div>
+      <span><strong>6</strong> Mata Pelajaran</span>
+    </div>
+    <div class="materi-stat-item">
+      <div class="stat-dot" style="background:var(--green)"></div>
+      <span><strong>3</strong> Sedang Dipelajari</span>
+    </div>
+    <div class="materi-stat-item">
+      <div class="stat-dot" style="background:var(--yellow)"></div>
+      <span><strong>1</strong> Belum Dimulai</span>
+    </div>
+  </div>
+
+  <!-- CARDS -->
+  <div class="materi-container" id="materiContainer"></div>
+
+  <!-- ANNOUNCEMENT -->
+  <section class="section">
+    <h2>Pengumuman Terbaru</h2>
+    <div class="announcement" id="annList"></div>
+  </section>
+
+  <footer class="footer">
+    <p>© 2026 EduBridge. All Rights Reserved.</p>
+  </footer>
+
+  <script src="materi.js"></script>
+</body>
+</html>

@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registrasi | EduBridge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="login.css">
+  <style>
+    .role-selector {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+
+    .role-btn {
+      padding: 10px;
+      border: 2px solid #ddd;
+      background: white;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+      transition: all 0.3s;
+      color: #666;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .role-btn:hover {
+      border-color: #667eea;
+      color: #667eea;
+    }
+
+    .role-btn.active {
+      background: #667eea;
+      color: white;
+      border-color: #667eea;
+    }
+
+    .hidden-field {
+      display: none;
+    }
+
+    .form-note {
+      font-size: 11px;
+      color: #999;
+      margin-top: 5px;
+    }
+  </style>
+</head>
+<body class="login-page">
+
+  <div id="particles"></div>
+
+  <div class="login-card">
+
+    <!-- LEFT: Purple welcome panel -->
+    <div class="login-left">
+      <div class="login-left-inner">
+        <h2>Mulai<br>Sekarang!</h2>
+        <p>Sudah punya akun?</p>
+        <a href="login.html" class="btn-register">Login</a>
+      </div>
+    </div>
+
+    <!-- RIGHT: White form panel -->
+    <div class="login-right">
+
+      <h1>Registrasi EduBridge</h1>
+
+      <div class="login-error" id="errorMessages"></div>
+
+      <form id="registerForm" action="/register" method="POST">
+
+        <!-- Role Selection -->
+        <label style="display: block; font-weight: 600; color: #333; margin-bottom: 8px; font-size: 12px;">Pilih Peran</label>
+        <div class="role-selector">
+          <button type="button" class="role-btn active" data-role="siswa" onclick="selectRole('siswa')">
+            👤 Siswa
+          </button>
+          <button type="button" class="role-btn" data-role="pemateri" onclick="selectRole('pemateri')">
+            👨‍🏫 Pemateri
+          </button>
+        </div>
+        <input type="hidden" name="role" id="roleInput" value="siswa">
+
+        <!-- Nama Lengkap -->
+        <div class="input-group">
+          <input
+            id="nameInput"
+            name="name"
+            type="text"
+            placeholder="Nama Lengkap"
+            required
+          >
+          <span class="input-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+            </svg>
+          </span>
+        </div>
+
+        <!-- Username -->
+        <div class="input-group">
+          <input
+            id="usernameInput"
+            name="username"
+            type="text"
+            placeholder="Username"
+            required
+          >
+          <span class="input-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+            </svg>
+          </span>
+        </div>
+
+        <!-- Email -->
+        <div class="input-group">
+          <input
+            id="emailInput"
+            name="email"
+            type="email"
+            placeholder="Email"
+            required
+          >
+          <span class="input-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22 6 12 13 2 6"/>
+            </svg>
+          </span>
+        </div>
+
+        <!-- Password -->
+        <div class="input-group">
+          <input
+            id="passwordInput"
+            name="password"
+            type="password"
+            placeholder="Password"
+            required
+          >
+          <button type="button" class="toggle-pw" id="togglePw" onclick="togglePassword()">
+            <svg id="eyeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Konfirmasi Password -->
+        <div class="input-group">
+          <input
+            id="passwordConfirmInput"
+            name="password_confirmation"
+            type="password"
+            placeholder="Konfirmasi Password"
+            required
+          >
+          <span class="input-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+          </span>
+        </div>
+
+        <!-- Kode Referral (Hidden by default) -->
+        <div class="input-group hidden-field" id="referralGroup">
+          <input
+            id="referralInput"
+            name="referral_code"
+            type="text"
+            placeholder="Kode Referral"
+          >
+          <span class="input-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+          </span>
+        </div>
+        <div class="form-note" id="referralNote" style="display: none;">Wajib diisi untuk pendaftar pemateri</div>
+
+        <input type="hidden" name="_token" id="csrf-token" value="">
+
+        <button type="submit" class="btn-login">Daftar</button>
+
+      </form>
+
+      <div class="login-divider">or register with social platforms</div>
+
+      <div class="social-row">
+        <!-- Google -->
+        <a href="#" class="social-btn" title="Google">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/>
+          </svg>
+        </a>
+        <!-- Facebook -->
+        <a href="#" class="social-btn" title="Facebook">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+          </svg>
+        </a>
+        <!-- GitHub -->
+        <a href="#" class="social-btn" title="GitHub">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+          </svg>
+        </a>
+        <!-- LinkedIn -->
+        <a href="#" class="social-btn" title="LinkedIn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>
+          </svg>
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    // Select Role
+    function selectRole(role) {
+      document.getElementById('roleInput').value = role;
+      
+      // Update button UI
+      document.querySelectorAll('.role-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      document.querySelector(`[data-role="${role}"]`).classList.add('active');
+
+      // Show/hide referral field
+      const referralGroup = document.getElementById('referralGroup');
+      const referralNote = document.getElementById('referralNote');
+      const referralInput = document.getElementById('referralInput');
+      
+      if (role === 'pemateri') {
+        referralGroup.classList.remove('hidden-field');
+        referralNote.style.display = 'block';
+        referralInput.required = true;
+      } else {
+        referralGroup.classList.add('hidden-field');
+        referralNote.style.display = 'none';
+        referralInput.required = false;
+      }
+    }
+
+    // Toggle Password Visibility
+    function togglePassword() {
+      const passwordInput = document.getElementById('passwordInput');
+      const eyeIcon = document.getElementById('eyeIcon');
+      
+      if (passwordInput.type === 'password') {
+        passwordInput.type = 'text';
+        eyeIcon.style.opacity = '0.6';
+      } else {
+        passwordInput.type = 'password';
+        eyeIcon.style.opacity = '1';
+      }
+    }
+
+    // Get CSRF token
+    async function getCSRFToken() {
+      try {
+        const response = await fetch('/');
+        const html = await response.text();
+        const match = html.match(/<meta name="csrf-token" content="([^"]+)"/);
+        if (match) {
+          return match[1];
+        }
+      } catch (e) {
+        console.log('Could not fetch CSRF token');
+      }
+      return '';
+    }
+
+    // Set CSRF token when page loads
+    document.addEventListener('DOMContentLoaded', async function() {
+      const token = await getCSRFToken();
+      if (token) {
+        document.getElementById('csrf-token').value = token;
+      }
+
+      // Handle form submission
+      document.getElementById('registerForm').addEventListener('submit', function(e) {
+        // Validation check
+        const role = document.getElementById('roleInput').value;
+        const password = document.getElementById('passwordInput').value;
+        const passwordConfirm = document.getElementById('passwordConfirmInput').value;
+        
+        if (password !== passwordConfirm) {
+          e.preventDefault();
+          document.getElementById('errorMessages').innerHTML = '<div style="background: #ffe0e0; color: #c0392b; padding: 12px; border-radius: 8px; font-size: 13px;"><strong>Validasi gagal:</strong> Password tidak cocok</div>';
+          return false;
+        }
+
+        if (role === 'pemateri') {
+          const referralCode = document.getElementById('referralInput').value;
+          if (referralCode !== 'EDUBRIDGE2026') {
+            e.preventDefault();
+            document.getElementById('errorMessages').innerHTML = '<div style="background: #ffe0e0; color: #c0392b; padding: 12px; border-radius: 8px; font-size: 13px;"><strong>Validasi gagal:</strong> Kode referral tidak valid</div>';
+            return false;
+          }
+        }
+      });
+    });
+  </script>
+
+  <script src="login.js"></script>
+</body>
+</html>

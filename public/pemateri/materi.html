@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Materi — Pemateri</title>
+  <link rel="stylesheet" href="pemateri.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">EduBridge — Materi</div>
+    <nav class="topnav">
+      <a href="beranda.html">Beranda</a>
+      <a href="tugas.html">Tugas</a>
+      <a href="kuis.html">Kuis</a>
+      <a href="profil.html">Profil</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1>Kelola Materi</h1>
+    <p class="lead">Tambahkan, edit, atau hapus materi pembelajaran.</p>
+
+    <div class="toolbar">
+      <button id="btnNew" class="btn btn-primary">Buat Materi Baru</button>
+      <input id="search" placeholder="Cari materi..." class="search">
+    </div>
+
+    <table class="table" id="materiTable">
+      <thead><tr><th>Judul</th><th>Deskripsi</th><th>Aksi</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </main>
+
+  <script src="pemateri.js"></script>
+</body>
+</html>
